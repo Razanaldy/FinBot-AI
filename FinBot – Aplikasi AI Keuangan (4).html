@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FinBot – Aplikasi AI Keuangan</title>
+<style>
+:root{--bg:#f5f4ff;--surface:#fff;--ink:#1b1840;--muted:#625f8f;--accent:#6d4aff;--accent2:#ea580c;--line:#e0ddff;--soft:#efecff;--shadow:0 10px 30px rgba(80,60,200,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100e28;--surface:#1b1842;--ink:#efeeff;--muted:#a9a7d6;--accent:#a393ff;--accent2:#fb923c;--line:#34307a;--soft:#25215a;--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#100e28;--surface:#1b1842;--ink:#efeeff;--muted:#a9a7d6;--accent:#a393ff;--accent2:#fb923c;--line:#34307a;--soft:#25215a;--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.deck{position:relative;height:100%}
+.slide{position:absolute;inset:0;padding:22px 18px 30px;overflow-y:auto;opacity:0;pointer-events:none;transform:translateX(40px) scale(.98);transition:opacity .4s,transform .4s}
+.slide.on{opacity:1;pointer-events:auto;transform:none}
+.wrap{max-width:1000px;margin:0 auto}
+/* slide 1 */
+.hero{background:linear-gradient(135deg,#2a1d9e 0%,#6d3aed 55%,#d946ef 100%);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero .orb{position:absolute;border-radius:50%;background:rgba(255,255,255,.1);animation:fl 7s ease-in-out infinite}
+.o1{width:300px;height:300px;top:-90px;left:-80px}.o2{width:200px;height:200px;bottom:-50px;right:-40px;animation-delay:-3s}.o3{width:90px;height:90px;top:18%;right:12%;animation-delay:-5s;background:rgba(251,191,36,.35)}
+@keyframes fl{50%{transform:translateY(-18px)}}
+.hero .wrap{position:relative}
+.logo{width:86px;height:86px;margin:0 auto 14px;border-radius:24px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:46px;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35)}
+.tag{display:inline-block;padding:6px 16px;border-radius:99px;background:rgba(255,255,255,.18);font-size:12px;letter-spacing:.12em;font-weight:600}
+.hero h1{font-size:clamp(30px,8vw,58px);line-height:1.1;margin:16px 0 10px;font-weight:800}
+.hero h1 span{color:#fde68a}
+.hero p{max-width:620px;margin:0 auto;font-size:clamp(14px,3.6vw,19px);opacity:.92;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.chips b{padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.16);font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.25)}
+/* slide 2 */
+h2{font-size:clamp(22px,5.5vw,34px);margin:0 0 4px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+.idcard{display:grid;gap:22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);max-width:640px;margin:8px auto 0}
+.ava{width:110px;height:110px;border-radius:30px;margin:0 auto;display:grid;place-items:center;font-size:40px;font-weight:800;color:#fff;background:linear-gradient(135deg,#6d3aed,#d946ef)}
+.idcard dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;margin:0;font-size:clamp(14px,3.8vw,17px)}
+.idcard dt{color:var(--muted)}.idcard dd{margin:0;font-weight:700}
+.idcard .nm{font-size:clamp(20px,5vw,26px);font-weight:800;text-align:center;margin-bottom:6px}
+/* slide 3 */
+.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.me{font-size:13px;background:var(--soft);padding:8px 14px;border-radius:12px;border:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:820px){.grid{grid-template-columns:340px 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:16px}
+label{display:block;font-size:12.5px;color:var(--muted);margin:11px 0 4px;font-weight:600}
+input{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btns{display:flex;gap:8px;margin-top:16px}
+button.go{flex:1;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#6d4aff,#a21caf);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+button.alt{padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;cursor:pointer}
+.res{display:grid;gap:16px}
+.two{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.chart{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.chart svg{width:130px;height:130px;transform:rotate(-90deg)}
+.ctr{position:relative;width:130px;height:130px}
+.ctr .n{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:800;font-size:30px;line-height:1}
+.ctr .n small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:3px}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;color:#fff}
+.leg{font-size:12.5px;display:grid;gap:5px;flex:1;min-width:140px}
+.leg div{display:flex;justify-content:space-between;gap:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.cmp{margin:10px 0 0}
+.cmp .row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+.bar{position:relative;height:11px;border-radius:7px;background:var(--soft);overflow:visible;margin-bottom:12px}
+.bar i{display:block;height:100%;border-radius:7px;transition:width .5s}
+.bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
+ul.ins{padding-left:0;margin:8px 0 0;list-style:none;display:grid;gap:8px}
+ul.ins li{font-size:14px;line-height:1.5;background:var(--soft);border-radius:12px;padding:10px 12px 10px 14px;border-left:4px solid var(--accent)}
+ul.ins li.w{border-left-color:var(--accent2)}
+.note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}
+nav{position:fixed;left:0;right:0;bottom:0;height:calc(66px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:center;gap:16px;background:var(--surface);border-top:1px solid var(--line);z-index:5}
+nav button{width:44px;height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;font-size:18px;cursor:pointer}
+.dots{display:flex;gap:8px}.dots span{width:9px;height:9px;border-radius:99px;background:var(--line);transition:.3s}.dots span.on{background:var(--accent);width:26px}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide on">
+  <div class="wrap">
+    <div class="top">
+      <div><h2>Aplikasi AI: FinBot Keuangan</h2><p class="sub" style="margin:0">Isi data bulananmu, lalu tekan Analisis.</p></div>
+      <div class="me">Nama: <b>Razanaldy Rihergian</b> · NIM: <b>2603040040</b></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>📝 Data bulanan (Rp)</h3>
+        <label for="inc">Pemasukan</label><input id="inc" type="number" inputmode="numeric" value="3000000">
+        <label for="mk">Makan &amp; minum</label><input id="mk" type="number" inputmode="numeric" value="1000000">
+        <label for="tr">Transportasi</label><input id="tr" type="number" inputmode="numeric" value="300000">
+        <label for="tg">Tagihan &amp; kos</label><input id="tg" type="number" inputmode="numeric" value="800000">
+        <label for="hb">Hiburan</label><input id="hb" type="number" inputmode="numeric" value="500000">
+        <label for="ln">Lain-lain</label><input id="ln" type="number" inputmode="numeric" value="200000">
+        <div class="btns"><button class="go" id="go">Analisis dengan FinBot</button><button class="alt" id="rs">Reset</button></div>
+      </div>
+      <div class="res" id="out" aria-live="polite"></div>
+    </div>
+    <p class="note">FinBot memakai aturan 50/30/20 (50% kebutuhan, 30% keinginan, 20% tabungan) dengan analisis berbasis aturan (rule-based). Hasilnya hanya gambaran umum, bukan nasihat keuangan profesional.</p>
+  </div>
+</section>
+
+</div>
+
+
+
+<script>
+(function(){
+  var ids=['inc','mk','tr','tg','hb','ln'],defs=[3000000,1000000,300000,800000,500000,200000];
+  function v(id){return Math.max(0,parseFloat(document.getElementById(id).value)||0)}
+  function rp(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')}
+  function pc(n){return (Math.round(n*10)/10)+'%'}
+  var COL=['#7c5cff','#f59e0b','#ec4899','#f97316','#94a3b8'],SKY='#38bdf8';
+  function analyze(){
+    var inc=v('inc'),names=['Makan & minum','Transportasi','Tagihan & kos','Hiburan','Lain-lain'],vals=[v('mk'),v('tr'),v('tg'),v('hb'),v('ln')];
+    var out=document.getElementById('out');
+    if(inc<=0){out.innerHTML='<div class="card"><b>Isi pemasukan lebih dari 0 dulu ya.</b></div>';return}
+    var tot=0,k;vals.forEach(function(x){tot+=x});
+    var save=inc-tot,rate=save/inc*100;
+    var needs=(vals[0]+vals[1]+vals[2])/inc*100,wants=(vals[3]+vals[4])/inc*100;
+    var s=100;
+    if(rate<20)s-=(20-rate)*2;
+    if(needs>50)s-=(needs-50)*.8;
+    if(wants>30)s-=(wants-30)*.8;
+    if(save<0)s-=20;
+    s=Math.max(0,Math.min(100,Math.round(s)));
+    var lvl=s>=80?['Sehat','#0ea5e9']:s>=60?['Cukup','#6d4aff']:s>=40?['Waspada','#f59e0b']:['Kritis','#e11d48'];
+    var ins=[];
+    if(save<0)ins.push(['w','<b>Defisit '+rp(-save)+'.</b> Pengeluaran melebihi pemasukan. Kurangi pos terbesar atau cari tambahan pemasukan.']);
+    else ins.push(['','Sisa uang bulan ini <b>'+rp(save)+'</b> (rasio tabungan '+pc(rate)+'). Target ideal minimal 20%.']);
+    ins.push([needs>50?'w':'',needs>50?'Kebutuhan pokok '+pc(needs)+', di atas batas 50%. Cari alternatif makan atau kos yang lebih hemat.':'Kebutuhan pokok '+pc(needs)+', masih aman di bawah 50%.']);
+    if(wants>30)ins.push(['w','Keinginan '+pc(wants)+', melewati batas 30%. Pangkas sekitar <b>'+rp((wants-30)/100*inc)+'</b> per bulan.']);
+    var bi=0;vals.forEach(function(x,j){if(x>vals[bi])bi=j});
+    ins.push(['','Pos terbesar: <b>'+names[bi]+'</b> ('+rp(vals[bi])+'). Mulai penghematan dari sini.']);
+    if(save>0)ins.push(['','Jika disiplin menabung '+rp(save)+' per bulan, dalam 12 bulan terkumpul sekitar <b>'+rp(save*12)+'</b>.']);
+    /* donut */
+    var segs=vals.map(function(x,j){return[x/inc*100,COL[j],names[j],x]});
+    if(save>0)segs.push([save/inc*100,SKY,'Sisa / tabungan',save]);
+    var off=0,circ='',leg='';
+    segs.forEach(function(g){var p=Math.min(g[0],100);circ+='<circle cx="21" cy="21" r="15.9155" fill="none" stroke="'+g[1]+'" stroke-width="6" stroke-dasharray="'+p+' '+(100-p)+'" stroke-dashoffset="'+(-off)+'"/>';off+=p;leg+='<div><span><i style="background:'+g[1]+'"></i>'+g[2]+'</span><b>'+pc(g[0])+'</b></div>'});
+    var donut='<div class="card"><h3>🥧 Komposisi pemasukan</h3><div class="chart"><div class="ctr"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--soft)" stroke-width="6"/>'+circ+'</svg><div class="n"><div style="font-size:15px">'+rp(inc)+'<small>pemasukan</small></div></div></div><div class="leg">'+leg+'</div></div></div>';
+    var gauge='<div class="card"><h3>❤️ Skor kesehatan keuangan</h3><div class="chart"><div class="ctr"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--soft)" stroke-width="5"/><circle cx="21" cy="21" r="15.9155" fill="none" stroke="'+lvl[1]+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+s+' '+(100-s)+'"/></svg><div class="n"><div>'+s+'<small>dari 100</small></div></div></div><div style="flex:1;min-width:120px"><span class="pill" style="background:'+lvl[1]+'">'+lvl[0]+'</span><p style="font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.5">Nilai makin tinggi bila tabungan ≥ 20% dan pengeluaran sesuai aturan 50/30/20.</p></div></div></div>';
+    function cmp(label,val,target,col,maxv){return '<div class="row"><span>'+label+'</span><span><b>'+pc(val)+'</b> / target '+target+'%</span></div><div class="bar"><i style="width:'+Math.min(100,val/maxv*100)+'%;background:'+col+'"></i><u style="left:'+target/maxv*100+'%"></u></div>'}
+    var sr=Math.max(0,rate);
+    var compare='<div class="card"><h3>⚖️ Aturan 50/30/20</h3><div class="cmp">'+cmp('Kebutuhan',needs,50,'#7c5cff',100)+cmp('Keinginan',wants,30,'#f59e0b',100)+cmp('Tabungan',sr,20,SKY,100)+'</div><p style="font-size:12px;color:var(--muted);margin:0">Garis hitam menandai target ideal.</p></div>';
+    var tips='<div class="card"><h3>💡 Saran FinBot</h3><ul class="ins">'+ins.map(function(x){return '<li class="'+x[0]+'">'+x[1]+'</li>'}).join('')+'</ul></div>';
+    out.innerHTML='<div class="two">'+gauge+donut+'</div>'+compare+tips;
+  }
+  document.getElementById('go').onclick=analyze;
+  document.getElementById('rs').onclick=function(){ids.forEach(function(id,j){document.getElementById(id).value=defs[j]});analyze()};
+  analyze();
+})();
+</script>
+</body>
+</html>
